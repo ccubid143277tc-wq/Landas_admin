@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import Sidebar from './Sidebar.tsx'
 
-/* ---------- Live clock (Philippine time) ---------- */
 
 const TIME_ZONE = 'Asia/Manila'
 const dateFormat = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, month: 'short', day: 'numeric', year: 'numeric' })
