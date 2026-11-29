@@ -1,0 +1,201 @@
+@import 'tailwindcss';
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #1d2922;
+  background: #f6f8f6;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.trail-map-cluster,
+.trail-map-incident,
+.trail-map-trailhead,
+.trail-map-summit {
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(29, 70, 47, 0.26);
+}
+
+.trail-map-cluster {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background: #10b981;
+  color: #fff;
+  font: 700 11px/1 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.trail-map-cluster::before {
+  position: absolute;
+  z-index: -1;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.22);
+  content: '';
+  animation: trail-map-pulse 2s ease-out infinite;
+}
+
+.trail-map-incident {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: #e45c4f;
+  color: #fff;
+  font: 700 16px/1 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.trail-map-trailhead {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #059669;
+  color: #fff;
+}
+
+.trail-map-trailhead svg,
+.trail-map-summit svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.trail-map-summit {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: #14532d;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(20, 83, 45, 0.2), 0 3px 12px rgba(29, 70, 47, 0.3);
+}
+
+.trail-map-wind {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 9999px;
+  background: rgba(235, 249, 253, 0.92);
+  color: #2688a9;
+  font: 700 20px/1 Inter, ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 2px 8px rgba(32, 90, 110, 0.22);
+}
+
+.trail-map-summit::after {
+  position: absolute;
+  top: 2px;
+  left: 41px;
+  width: max-content;
+  padding: 4px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 5px;
+  background: rgba(20, 83, 45, 0.92);
+  color: #fff;
+  content: 'Mt. Megatong';
+  font: 600 10px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 2px 6px rgba(20, 50, 30, 0.2);
+}
+
+.trail-map-popup {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 7px 10px;
+  min-width: 185px;
+  color: #294236;
+  font: 11px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.trail-map-popup strong {
+  font-size: 12px;
+}
+
+.trail-map-popup-badge {
+  justify-self: end;
+  padding: 3px 7px;
+  border-radius: 9999px;
+  background: #eff8f1;
+  color: #49815c;
+  font-size: 9px;
+}
+
+.trail-map-popup p {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid #edf2ee;
+  color: #7e8e83;
+  font-size: 10px;
+}
+
+.trail-map-popup small {
+  grid-column: 1 / -1;
+  color: #15804f;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.maplibregl-popup-content {
+  padding: 10px 12px;
+  border: 1px solid #e7eee8;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(29, 57, 39, 0.12);
+}
+
+.maplibregl-ctrl-attrib {
+  font: 9px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes trail-map-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail-map-cluster::before {
+    animation: none;
+  }
+}
