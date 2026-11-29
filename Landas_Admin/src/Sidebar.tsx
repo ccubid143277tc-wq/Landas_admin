@@ -10,6 +10,22 @@ type SidebarProps = {
   variant?: SidebarVariant
 }
 
+// Route of the login page. Change this if your login page uses a different path.
+const LOGIN_PATH = '/login'
+
+// Sidebar label -> page URL. Add new pages here.
+const ROUTES: Record<string, string> = {
+  'Command Monitor': '/dashboard',
+  Overview: '/dashboard',
+  'Active Hikers': '/active-hikers',
+  'Active hikers': '/active-hikers',
+  'Incident Reports': '/incident-reports',
+  'Team Members': '/team-members',
+  'Team members': '/team-members',
+  Profile: '/profile',
+  Settings: '/settings',
+}
+
 const iconPaths: Record<SidebarIcon, string[]> = {
   grid: ['M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z'],
   chart: ['M3 3v18h18', 'M7 14l4-4 4 3 6-7'],
@@ -39,6 +55,22 @@ const monitoringNavGroups = [
 
 export default function Sidebar({ activeNav, collapsed, mobileOpen, onClose, onSelect, variant = 'default' }: SidebarProps) {
   const groups = variant === 'monitoring' ? monitoringNavGroups : navGroups
+
+  const handleNavClick = (label: string) => {
+    const path = ROUTES[label]
+    // Go to the page if it's a different one; otherwise let the page handle it
+    if (path && path !== window.location.pathname) {
+      window.location.assign(path)
+      return
+    }
+    onSelect(label)
+  }
+
+  const handleSignOut = () => {
+    // When you have a backend, clear the session/token here first (e.g. call /api/logout).
+    window.location.assign(LOGIN_PATH)
+  }
+
   return (
     <>
       {mobileOpen && <button className="fixed inset-0 z-30 bg-slate-950/25 md:hidden" aria-label="Close navigation" onClick={onClose} />}
@@ -60,7 +92,7 @@ export default function Sidebar({ activeNav, collapsed, mobileOpen, onClose, onS
                       type="button"
                       title={collapsed ? item.label : undefined}
                       aria-current={selected ? 'page' : undefined}
-                      onClick={() => onSelect(item.label)}
+                      onClick={() => handleNavClick(item.label)}
                       className={`flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-[13px] font-medium transition-colors ${selected ? 'bg-[#ECFDF5] text-[#059669]' : 'text-[#718078] hover:bg-[#f5f8f6] hover:text-[#31483b]'} ${collapsed ? 'md:justify-center md:px-0' : ''}`}
                     >
                       <Icon name={item.icon} className="size-[18px] shrink-0" />
@@ -80,9 +112,16 @@ export default function Sidebar({ activeNav, collapsed, mobileOpen, onClose, onS
           <button type="button" className="mt-3 h-9 w-full rounded-lg bg-[#059669] text-xs font-semibold text-white transition-colors hover:bg-[#047857]">Contact support</button>
         </div>
         <div className={`mt-4 flex items-center gap-3 border-t border-[#edf1ee] px-2 pt-4 ${collapsed ? 'md:justify-center md:px-0' : ''}`}>
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#e8f4ec] text-[10px] font-bold text-[#267749]">JD</span>
-          <div className={`min-w-0 flex-1 ${collapsed ? 'md:hidden' : ''}`}><p className="truncate text-xs font-semibold text-[#31443a]">Jordan Davis</p><p className="mt-0.5 text-[10px] text-[#98a49c]">Administrator</p></div>
-          <button type="button" title="Sign out" className={`text-[#9aa69e] hover:text-[#536259] ${collapsed ? 'md:hidden' : ''}`}><Icon name="logout" className="size-4" /></button>
+          <p className={`min-w-0 flex-1 truncate text-xs font-semibold text-[#31443a] ${collapsed ? 'md:hidden' : ''}`}>Administrator</p>
+          <button
+            type="button"
+            title="Sign out"
+            aria-label="Sign out"
+            onClick={handleSignOut}
+            className="grid size-8 shrink-0 place-items-center rounded-lg text-[#9aa69e] transition-colors hover:bg-[#f5f8f6] hover:text-[#536259]"
+          >
+            <Icon name="logout" className="size-4" />
+          </button>
         </div>
       </aside>
     </>

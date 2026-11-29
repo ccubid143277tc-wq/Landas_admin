@@ -6,17 +6,25 @@ import ActiveHiker from './ActiveHiker.tsx'
 import SettingsPage from './settings_page.tsx'
 import ProfilePage from './profile_page.tsx'
 import LoginPage from './LoginPage.tsx'
+import IncidentReports from './IncidentReports.tsx'
+import TeamMembers from './TeamMembers.tsx'
+
+const path = window.location.pathname
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {window.location.pathname === '/dashboard'
+    {path === '/dashboard'
       ? <Dashboard />
-      : window.location.pathname === '/active-hikers'
+      : path === '/active-hikers'
         ? <ActiveHiker />
-        : window.location.pathname === '/settings'
-          ? <SettingsPage />
-          : window.location.pathname === '/profile'
-            ? <ProfilePage />
-            : <LoginPage />}
+        : path === '/incident-reports'
+          ? <IncidentReports />
+          : path === '/team-members'
+            ? <TeamMembers />
+            : path === '/settings'
+              ? <SettingsPage />
+              : path === '/profile'
+                ? <ProfilePage />
+              : <LoginPage />}
   </StrictMode>,
 )

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import TrailMapPanel from './TrailMapPanel.tsx'
 import Sidebar from './Sidebar.tsx'
 
@@ -17,6 +17,43 @@ function Icon({ name, className = 'size-4' }: { name: IconName; className?: stri
   return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{iconPaths[name].map((path) => <path key={path} d={path} />)}</svg>
 }
 
+
+
+const TIME_ZONE = 'Asia/Manila'
+const dateFormat = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, month: 'short', day: 'numeric', year: 'numeric' })
+const timeFormat = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit', hour12: true })
+
+
+function LiveClock() {
+  const [now, setNow] = useState(() => new Date())
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(id)
+  }, [])
+
+  return (
+    <time dateTime={now.toISOString()} className="whitespace-nowrap text-[12px] tabular-nums text-[#4f6158]">
+      <span className="hidden lg:inline">{dateFormat.format(now)}</span>
+      <span className="mx-1.5 hidden text-[#a7b3ac] lg:inline">·</span>
+      <span>{timeFormat.format(now)}</span>
+    </time>
+  )
+}
+
+
+
+type CurrentUser = { name: string; role: string }
+
+
+function getInitials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return ''
+  const first = parts[0][0]
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : ''
+  return (first + last).toUpperCase()
+}
+
 const kpis = [
   { title: 'Active Hikers', value: '142', icon: 'users' as const, tone: 'emerald', note: 'Across monitored trails' },
   { title: 'Summit Weather', value: '21°C', icon: 'cloud' as const, tone: 'amber', badge: 'Rain Advisory', note: 'Mt. Megatong summit' },
@@ -28,6 +65,15 @@ export default function Dashboard() {
   const [collapsed, setCollapsed] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [activeNav, setActiveNav] = useState('Command Monitor')
+
+  
+  const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null)
+
+
+  void setCurrentUser 
+
+  const initials = currentUser ? getInitials(currentUser.name) : ''
+  const role = currentUser?.role ?? 'Admin'
 
   const handleNavigation = (label: string) => {
     if (label === 'Active Hikers') {
@@ -79,9 +125,21 @@ export default function Dashboard() {
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <span className="hidden items-center gap-1.5 rounded-full border border-[#d6f1e0] bg-[#ECFDF5] px-3 py-1.5 text-[9px] font-semibold text-[#047857] sm:inline-flex"><i className="relative size-2 rounded-full bg-[#10B981] before:absolute before:-inset-1 before:animate-ping before:rounded-full before:bg-[#10B981]/25" />Real-Time Feeds Connected</span>
-            <span className="hidden rounded-full bg-[#f1f4f2] px-2 py-1 text-[8px] font-medium text-[#78877e] md:inline-flex">DEMO DATA</span>
+
+            {/* Date · Time | Role */}
+            <div className="hidden items-center gap-3 sm:flex">
+              <span className="h-5 w-px bg-[#dfe6e2]" aria-hidden="true" />
+              <LiveClock />
+              <span className="h-5 w-px bg-[#dfe6e2]" aria-hidden="true" />
+              <span className="text-[12px] font-bold text-[#263b30]">{role}</span>
+            </div>
+
             <button type="button" aria-label="Notifications" className="relative grid size-9 place-items-center rounded-lg text-[#718078] hover:bg-[#f4f8f5] hover:text-[#059669]"><Icon name="bell" className="size-[18px]" /><span className="absolute right-[7px] top-[6px] size-1.5 rounded-full bg-[#10B981] ring-2 ring-white" /></button>
-            <span className="grid size-8 place-items-center rounded-full bg-[#dff4e7] text-[10px] font-bold text-[#267749]" aria-label="Jordan Davis">JD</span>
+
+            {/* Avatar shows only when a user is loaded from the backend */}
+            {currentUser && initials && (
+              <span className="grid size-8 place-items-center rounded-full bg-[#dff4e7] text-[10px] font-bold text-[#267749]" aria-label={currentUser.name} title={currentUser.name}>{initials}</span>
+            )}
           </div>
         </header>
 

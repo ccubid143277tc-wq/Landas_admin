@@ -1,5 +1,26 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import Sidebar from './Sidebar.tsx'
+
+/* ---------- Live clock (Philippine time) ---------- */
+
+const TIME_ZONE = 'Asia/Manila'
+const dateFormat = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, month: 'short', day: 'numeric', year: 'numeric' })
+const timeFormat = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit', hour12: true })
+
+function LiveClock() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(id)
+  }, [])
+  return (
+    <time dateTime={now.toISOString()} className="whitespace-nowrap text-[12px] tabular-nums text-[#4f6158]">
+      <span className="hidden lg:inline">{dateFormat.format(now)}</span>
+      <span className="mx-1.5 hidden text-[#a7b3ac] lg:inline">·</span>
+      <span>{timeFormat.format(now)}</span>
+    </time>
+  )
+}
 
 type HikerStatus = 'On Trail' | 'At Camp' | 'Overdue'
 type StatusFilter = 'All' | HikerStatus
@@ -200,7 +221,14 @@ export default function ActiveHiker() {
             if (window.matchMedia('(min-width: 768px)').matches) setCollapsed((value) => !value)
             else setSidebarOpen(true)
           }}><Icon name="menu" className="size-5" /></button><div className="min-w-0"><h1 className="truncate text-[16px] font-bold text-[#263b30]">Active Hikers</h1><p className="mt-0.5 hidden text-[11px] text-[#91a097] sm:block">Real-time trail check-ins and hiker safety monitoring</p></div></div>
-          <button type="button" onClick={() => setShowCheckIn(true)} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-[#059669] px-3 text-[10px] font-semibold text-white shadow-sm transition-colors hover:bg-[#047857] sm:px-4 sm:text-[11px]"><Icon name="plus" /><span className="hidden sm:inline">Log Manual Check-In</span><span className="sm:hidden">Log Check-In</span></button>
+          <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+            <div className="hidden items-center gap-3 sm:flex">
+              <LiveClock />
+              <span className="h-5 w-px bg-[#dfe6e2]" aria-hidden="true" />
+              <span className="text-[12px] font-bold text-[#263b30]">Admin</span>
+            </div>
+            <button type="button" onClick={() => setShowCheckIn(true)} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-[#059669] px-3 text-[10px] font-semibold text-white shadow-sm transition-colors hover:bg-[#047857] sm:px-4 sm:text-[11px]"><Icon name="plus" /><span className="hidden sm:inline">Log Manual Check-In</span><span className="sm:hidden">Log Check-In</span></button>
+          </div>
         </header>
 
         <main className="mx-auto max-w-[1600px] px-4 py-5 md:px-7 md:py-7">
