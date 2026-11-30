@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import Sidebar from './Sidebar.tsx'
 
-/* ---------- Icons ---------- */
+
 
 type IconName = 'menu' | 'bell' | 'search' | 'plus' | 'folder' | 'play' | 'pause' | 'check' | 'pin' | 'user' | 'calendar' | 'x' | 'warning' | 'coins'
 
@@ -27,7 +27,7 @@ function Icon({ name, className = 'size-4' }: { name: IconName; className?: stri
   return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{iconPaths[name].map((path) => <path key={path} d={path} />)}</svg>
 }
 
-/* ---------- Live clock (Philippine time) ---------- */
+
 
 const TIME_ZONE = 'Asia/Manila'
 const dateFormat = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, month: 'short', day: 'numeric', year: 'numeric' })
