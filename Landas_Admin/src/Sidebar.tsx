@@ -22,6 +22,7 @@ const ROUTES: Record<string, string> = {
   'Incident Reports': '/incident-reports',
   'Team Members': '/team-members',
   'Team members': '/team-members',
+  Projects: '/projects',
   Profile: '/profile',
   Settings: '/settings',
 }
