@@ -10,10 +10,10 @@ type SidebarProps = {
   variant?: SidebarVariant
 }
 
-// Route of the login page. Change this if your login page uses a different path.
+
 const LOGIN_PATH = '/login'
 
-// Sidebar label -> page URL. Add new pages here.
+
 const ROUTES: Record<string, string> = {
   'Command Monitor': '/dashboard',
   Overview: '/dashboard',
@@ -22,6 +22,7 @@ const ROUTES: Record<string, string> = {
   'Incident Reports': '/incident-reports',
   'Team Members': '/team-members',
   'Team members': '/team-members',
+  'Trail Management': '/trail-management',
   Projects: '/projects',
   Profile: '/profile',
   Settings: '/settings',
@@ -50,7 +51,7 @@ const navGroups = [
 ]
 
 const monitoringNavGroups = [
-  { label: 'MONITORING', items: [{ label: 'Command Monitor', icon: 'compass' as const }, { label: 'Active Hikers', icon: 'chart' as const, count: '142' }, { label: 'Incident Reports', icon: 'alert' as const }, { label: 'Trails & Routes', icon: 'mountain' as const }] },
+  { label: 'MONITORING', items: [{ label: 'Command Monitor', icon: 'compass' as const }, { label: 'Active Hikers', icon: 'chart' as const, count: '142' }, { label: 'Incident Reports', icon: 'alert' as const }, { label: 'Trail Management', icon: 'mountain' as const }] },
   { label: 'PREFERENCES', items: [{ label: 'Settings', icon: 'settings' as const }] },
 ]
 
@@ -59,7 +60,7 @@ export default function Sidebar({ activeNav, collapsed, mobileOpen, onClose, onS
 
   const handleNavClick = (label: string) => {
     const path = ROUTES[label]
-    // Go to the page if it's a different one; otherwise let the page handle it
+    
     if (path && path !== window.location.pathname) {
       window.location.assign(path)
       return
@@ -68,7 +69,7 @@ export default function Sidebar({ activeNav, collapsed, mobileOpen, onClose, onS
   }
 
   const handleSignOut = () => {
-    // When you have a backend, clear the session/token here first (e.g. call /api/logout).
+   
     window.location.assign(LOGIN_PATH)
   }
 

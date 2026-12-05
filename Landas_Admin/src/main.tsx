@@ -9,6 +9,7 @@ import LoginPage from './LoginPage.tsx'
 import IncidentReports from './IncidentReports.tsx'
 import TeamMembers from './TeamMembers.tsx'
 import Projects from './Projects.tsx'
+import TrailManagement from './TrailManagement.tsx'
 
 const path = window.location.pathname
 
@@ -23,7 +24,9 @@ createRoot(document.getElementById('root')!).render(
           : path === '/team-members'
             ? <TeamMembers />
             : path === '/projects'
-             ? <Projects />
+              ? <Projects />
+               : path === '/trail-management'
+              ? <TrailManagement />
             : path === '/settings'
               ? <SettingsPage />
               : path === '/profile'
